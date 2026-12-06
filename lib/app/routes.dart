@@ -1,15 +1,17 @@
-
 import 'package:flutter/material.dart';
 import 'package:hat_bazar/features/auth/presentations/screens/splash_screen.dart';
 
+import '../features/auth/presentations/screens/sign_up_screen.dart';
+
 class Routes {
   static Route<dynamic> onGenerateRoute(RouteSettings setting){
-    Widget widget = SizedBox();
+    late Widget widget;
+
     switch (setting.name){
       case SplashScreen.name:
         widget = SplashScreen();
-      case 'asas':
-        widget = SizedBox();
+      case SignUpScreen.name:
+        widget = SignUpScreen();
     }
     return MaterialPageRoute(builder: (context) => widget);
   }

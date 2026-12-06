@@ -7,24 +7,26 @@ import 'package:hat_bazar/firebase_options.dart';
 
 // 1. Firebase set up
 // 2. Crashlytics set up
-// 3. Analytics Set up
+// 3. Analytics set up
 // 4. Provider set up
-// 5. lLocalization set up
+// 5. Localization set up
 // 6. Architecture Design
 // 7. Theming set up
 
-Future<void> main() async{
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Pass all uncaught "fatal" errors from the framework to Crashlytics
+  // Initialize Firebase first
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // Pass all uncaught fatal errors from Flutter framework to Crashlytics
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
 
-  // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
+  // Pass uncaught asynchronous errors to Crashlytics
   PlatformDispatcher.instance.onError = (error, stack) {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;
   };
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(const HatBazarApp(
-  ));
+
+  runApp(const HatBazarApp());
 }

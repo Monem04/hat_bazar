@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:hat_bazar/features/auth/presentations/screens/sign_up_screen.dart';
+
+import '../widgets/app_logo.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -11,7 +14,31 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _moveToNextScreen();
+  }
+
+  Future<void> _moveToNextScreen() async{
+    await Future.delayed(const Duration(seconds: 3));
+    Navigator.pushReplacementNamed(context, SignUpScreen.name);
+  }
+
+
+  @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: Column(
+            children: [
+              Expanded(child: AppLogo()),
+              CircularProgressIndicator(),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
