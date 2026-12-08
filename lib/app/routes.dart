@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hat_bazar/features/auth/presentations/screens/reset_otp_screen.dart';
 import 'package:hat_bazar/features/auth/presentations/screens/sign_in_screen.dart';
 import 'package:hat_bazar/features/auth/presentations/screens/splash_screen.dart';
 
@@ -15,6 +16,8 @@ class Routes {
         widget = SignUpScreen();
       case SignInScreen.name:
         widget = SignInScreen();
+      case ResetOtpScreen.name:
+        widget = ResetOtpScreen();
     }
     return MaterialPageRoute(builder: (context) => widget);
   }

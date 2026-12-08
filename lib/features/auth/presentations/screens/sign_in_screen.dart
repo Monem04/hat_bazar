@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hat_bazar/app/app_colors.dart';
+import 'package:hat_bazar/features/auth/presentations/screens/reset_otp_screen.dart';
 import 'package:hat_bazar/features/auth/presentations/widgets/app_logo.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -67,7 +68,9 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
-  void _onTapSignInButton() {}
+  void _onTapSignInButton() {
+    Navigator.pushNamed(context, ResetOtpScreen.name);
+  }
 
   void _onTapSignUpButton() {
     Navigator.pop(context);
