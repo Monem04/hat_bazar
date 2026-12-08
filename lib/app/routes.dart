@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hat_bazar/features/auth/presentations/screens/sign_in_screen.dart';
 import 'package:hat_bazar/features/auth/presentations/screens/splash_screen.dart';
 
 import '../features/auth/presentations/screens/sign_up_screen.dart';
@@ -12,6 +13,8 @@ class Routes {
         widget = SplashScreen();
       case SignUpScreen.name:
         widget = SignUpScreen();
+      case SignInScreen.name:
+        widget = SignInScreen();
     }
     return MaterialPageRoute(builder: (context) => widget);
   }

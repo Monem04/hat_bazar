@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hat_bazar/app/app_colors.dart';
+import 'package:hat_bazar/features/auth/presentations/screens/sign_in_screen.dart';
 import 'package:hat_bazar/features/auth/presentations/widgets/app_logo.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -96,7 +97,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   void _onTapSignUpButton() {}
 
-  void _onTapSignInButton(){}
+  void _onTapSignInButton() {
+    Navigator.pushNamed(context, SignInScreen.name);
+  }
 
   void dispose(){
     _emailTEController.dispose();
