@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hat_bazar/app/extensions/localization_extension.dart';
+import 'package:hat_bazar/features/shared/presentation/widgets/theme_switcher.dart';
 
 import '../../../shared/presentation/widgets/language_switcher.dart';
 
@@ -22,6 +23,7 @@ class _ResetOtpScreenState extends State<ResetOtpScreen> {
       body: Column(
         children: [
           LanguageSwitcher(),
+          ThemeSwitcher()
         ],
       ),
     );
