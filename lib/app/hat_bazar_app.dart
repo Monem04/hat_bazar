@@ -7,6 +7,8 @@ import 'package:hat_bazar/app/extensions/theme_provider.dart';
 import 'package:hat_bazar/app/providers/localization_provider.dart';
 import 'package:hat_bazar/app/routes.dart';
 import 'package:hat_bazar/features/auth/presentations/screens/splash_screen.dart';
+import 'package:hat_bazar/features/shared/presentation/provider/main_nav_provider.dart';
+import 'package:hat_bazar/features/shared/presentation/screens/main_nav_holder_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
@@ -22,6 +24,7 @@ class HatBazarApp extends StatelessWidget {
           create: (_) => LocalizationProvider()..loadLocale(),
         ),
         ChangeNotifierProvider(create: (_) => ThemeProvider()..loadThemeMode()),
+        ChangeNotifierProvider(create: (_) => MianNavProvider())
       ],
       child: Consumer<LocalizationProvider>(
         builder: (context, localizationProvider, _) {

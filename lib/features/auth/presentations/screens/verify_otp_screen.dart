@@ -6,6 +6,8 @@ import 'package:hat_bazar/features/auth/presentations/screens/reset_otp_screen.d
 import 'package:hat_bazar/features/auth/presentations/widgets/app_logo.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
+import '../widgets/resend_otp_section.dart';
+
 class VerifyOtpScreen extends StatefulWidget {
   const VerifyOtpScreen({super.key});
 
@@ -19,8 +21,6 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   final PinInputController _otpTEController = PinInputController();
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
-
-  Timer? _resendOtpTimer;
 
   @override
   Widget build(BuildContext context) {
@@ -82,105 +82,9 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
     Navigator.pushNamed(context, ResetOtpScreen.name);
   }
 
-  void _onTapSignUpButton() {
-    Navigator.pop(context);
-  }
-
   void dispose() {
     _otpTEController.dispose();
     super.dispose();
   }
 }
 
-class ResendOtpSection extends StatefulWidget {
-  const ResendOtpSection({super.key});
-
-  @override
-  State<ResendOtpSection> createState() => _ResendOtpSectionState();
-}
-
-class _ResendOtpSectionState extends State<ResendOtpSection> {
-  Timer? _timer;
-  int _start = 30;
-  bool _showResendOtpButton = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _startTimer();
-  }
-
-  void _startTimer() {
-    _timer?.cancel();
-
-    setState(() {
-      _start = 30;
-      _showResendOtpButton = false;
-    });
-
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (!mounted) {
-        timer.cancel();
-        return;
-      }
-
-      if (_start <= 1) {
-        timer.cancel();
-
-        setState(() {
-          _start = 0;
-          _showResendOtpButton = true;
-        });
-      } else {
-        setState(() {
-          _start--;
-        });
-      }
-    });
-  }
-
-  void _onTapResendOtpButton() {
-    // TODO: Call your Resend OTP API here.
-    _startTimer();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        if (!_showResendOtpButton)
-          RichText(
-            text: TextSpan(
-              children: [
-                const TextSpan(
-                  style: TextStyle(color: Colors.black54),
-                  text: 'You can send OTP again after ',
-                ),
-                TextSpan(
-                  style: TextStyle(
-                    color: AppColors.themeColor,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  text: '${_start}s',
-                ),
-              ],
-            ),
-          ),
-
-        const SizedBox(height: 16),
-
-        if (_showResendOtpButton)
-          TextButton(
-            onPressed: _onTapResendOtpButton,
-            child: const Text('Resend OTP'),
-          ),
-      ],
-    );
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-}
